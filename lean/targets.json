@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-112435-F213-RossiPrefixHammingDimension",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Determine the least dimension of a binary Hamming cube in which all permutations in $S_n$ can be embedded isometrically at Rossi’s scale $2\\delta$. Prove that the minimum is $12$ when $n=4$ and $2^n-2$ for every other $n\\ge3$.\n\nMore precisely, for every $n\\ge3$ and every integer $d\\ge0$, prove that there exists a map $f:S_n\\to\\{0,1\\}^d$ satisfying\n$$\nd_H\\bigl(f(p),f(q)\\bigr)=2\\delta(p,q)\\qquad\\text{for all }p,q\\in S_n\n$$\nif and only if $d\\ge12$ when $n=4$, and $d\\ge2^n-2$ otherwise.",
+          "title": "Rossi’s minimum binary Hamming dimension for permutation prefixes",
+          "value": "The exact dimension shows when the cut-incidence embedding is optimal and determines the exceptional saving at n = 4, allowing arbitrary binary embeddings in the lower bound."
+        },
+        "zh": {
+          "statement": "求在 Rossi 规定的尺度 $2\\delta$ 下，将 $S_n$ 中所有排列等距嵌入二元汉明立方体所需的最小维数。证明当 $n=4$ 时最小维数为 $12$，其余 $n\\ge3$ 时为 $2^n-2$。\n\n具体地，对每个 $n\\ge3$ 和每个整数 $d\\ge0$，证明存在映射 $f:S_n\\to\\{0,1\\}^d$，使得\n$$\nd_H\\bigl(f(p),f(q)\\bigr)=2\\delta(p,q)\\qquad\\text{对所有 }p,q\\in S_n\n$$\n当且仅当 $d$ 达到相应下界，即 $n=4$ 时 $d\\ge12$，其余情形 $d\\ge2^n-2$。",
+          "title": "Rossi 排列前缀距离的最小二元汉明维数",
+          "value": "精确维数判定截集的关联向量嵌入何时最优，并确定 n = 4 时可节省的坐标数。下界适用于任意二元保距嵌入。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Giovanni Rossi"
+        ],
+        "locator": "arXiv:2611.25741v1, §10.3, item 8, “Embeddings in the hypercube” (p. 26). The standing range is in §2 (p. 2), and the metric and scale are in §5.5, Definition 5.9 and Theorem 5.10(1) (pp. 11–12).",
+        "path": "README.md",
+        "prior_credit": "Giovanni Rossi identified twice the atom distance with Hamming distance on the cut-incidence words and gave the dimension 2^n − 2 construction in Theorem 5.10(1). He asked for the minimum in §10.3, item 8.",
+        "revision": "109d1b163f0cb2792572a6bd0309519804c7b12a",
+        "sha256": "0cc351759d2dac9f379cf1577f7b1dc2fc29236339afe1c907c480181dce990f"
+      },
+      "state": "preparing",
+      "target_digest": "f5e61649a3a85921d8ab53797d51c32b6af2aa0ac7a34827ecbd6329d9ce0bfe"
+    }
+  }
 }
