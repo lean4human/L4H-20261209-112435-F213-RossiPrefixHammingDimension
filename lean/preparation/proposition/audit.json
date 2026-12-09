@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least allowed n is 3. The value n = 4 stays in the domain and d = 0 denotes the zero-dimensional cube.",
+      "clause": "dimension-domain",
+      "conclusion": "The biconditional determines feasibility separately for each admissible n and every proposed cube dimension d.",
+      "definitions": "The variable n is the size of the ground set and d is the number of binary coordinates in the proposed cube.",
+      "dependencies": "The parameter domain uses natural numbers and their order. Fin n and Fin d supply the two finite index sets.",
+      "hypotheses": "The premise 3 ≤ n applies to both implications. The type ℕ imposes the manuscript’s d ≥ 0 convention.",
+      "nonvacuity": "For n = 3, the incidence construction works at d = 6. At d = 0 the distinct permutations 123 and 213 have positive distance.",
+      "quantifiers": "The universal binders choose both n and d before the biconditional, including all nonnegative integer values of d.",
+      "scope_and_credit": "Rossi’s standing convention n ≥ 3 appears at the start of §2, page 2, and applies to the minimum question in §10.3(8).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Length 1 gives a singleton and length n−1 leaves out only the final entry. The predicate filters both the empty and the full prefix out of the target’s index range.",
+      "clause": "proper-prefix-sets",
+      "conclusion": "Prefix sets carry no order within each cut. Ordering the cuts by their cardinalities recovers the chain needed to reconstruct p.",
+      "definitions": "Index i has zero-based value i.val. Taking the image under p of all positions with i.val < k gives the unordered set of the first k entries.",
+      "dependencies": "The definitions use Equiv.Perm and Mathlib’s finite-set image and filter. No lattice implementation is needed once the cuts are identified.",
+      "hypotheses": "The subtype adds 0 < k.val to the strict upper bound inherent in Fin n, so exactly the lengths 1 through n−1 enter the count.",
+      "nonvacuity": "At n = 3, words 123 and 213 give different first prefix sets and share the second prefix set {1,2}.",
+      "quantifiers": "The prefix definition accepts every permutation p and length k. The target counts lengths using the subtype ProperRank n.",
+      "scope_and_credit": "Definition 2.1, Lemma 2.5 and Proposition 2.2 identify proper cuts, permutation atoms and reconstruction from the chain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Identical permutations give a zero count. Reversing a permutation for n ≥ 3 gives no common proper cut and hence scaled distance 2(n−1).",
+      "clause": "scaled-prefix-distance",
+      "conclusion": "With one cut per rank in each flag, a mismatch contributes two cuts to the symmetric difference. This realizes the equality of Theorem 5.10(1).",
+      "definitions": "The filter retains exactly the ranks with unequal prefix sets. The cardinality is δ and the factor of two produces the target scale.",
+      "dependencies": "The count is built from Finset.univ, a decidable finite-set inequality and Finset.card. The result is a natural number.",
+      "hypotheses": "All counted cuts have distinct size within a flag. A cut common to two flags must therefore appear at the same rank.",
+      "nonvacuity": "At n = 3, the pair 123 and 213 differs at rank 1 only, so the required distance is exactly two.",
+      "quantifiers": "For any p and q in the same permutation domain, one proper-length count is computed using both prefix sets at each k.",
+      "scope_and_credit": "Definition 5.9 and the paragraph following it identify δ with the count. Theorem 5.10(1) identifies 2δ with cut-incidence Hamming distance.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Fin 0 has one possible binary word as a function space. The positive distance of distinct permutations in the admitted n range prevents a realization there.",
+      "clause": "global-binary-embedding",
+      "conclusion": "Equal output words force a zero mismatch count, hence equality of the proper prefixes. Successive differences recover p, including the last entry from the complement.",
+      "definitions": "Equiv.Perm (Fin n) represents Sₙ after relabeling 0,…,n−1 by 1,…,n. Each output Fin d → Bool is a word with d binary coordinates.",
+      "dependencies": "Mathlib supplies hammingDist as the number of differing coordinates. Injectivity follows mathematically from the distance equality and the prefix chain.",
+      "hypotheses": "Any function of the displayed type may serve as f provided it preserves the unit-weight Hamming distance at scale two for every pair.",
+      "nonvacuity": "The standard map has one coordinate per nonempty proper subset and gives a realization at d = 2^n − 2 for every admissible n.",
+      "quantifiers": "One function f must realize every pair of permutations for each fixed n and d. The quantifiers over p and q occur inside the existential.",
+      "scope_and_credit": "Theorem 5.10(1) gives the incidence map. Section 10.3(8) asks for the smallest dimension over all embeddings at that same scale.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 3 the threshold is 6 and for n = 4 it is 12. The case d equal to the threshold and the case d just below it distinguish attainment from the lower bound.",
+      "clause": "sharp-dimension-threshold",
+      "conclusion": "Existence implies the stated lower bound. The reverse implication furnishes an embedding at the minimum and at every larger dimension.",
+      "definitions": "The expression if n = 4 then 12 else 2 ^ n - 2 encodes the proposed least dimension. The inequality is inclusive of the threshold.",
+      "dependencies": "Once the least dimension is achieved, adding constant false coordinates preserves Hamming distance. The sharp lower bound is a separate proof obligation.",
+      "hypotheses": "The premise 3 ≤ n keeps the exponent expression in the intended range, and no structural restriction is imposed on a binary realization.",
+      "nonvacuity": "For n = 4 the one-hot middle rank has six coordinates and each outer rank can use a three-bit even-parity code, totaling twelve.",
+      "quantifiers": "For every admissible n and all d, the same threshold for that n is used in both directions of the equivalence.",
+      "scope_and_credit": "Rossi asks for the minimum on page 26 and proves the incidence upper bound on page 12. The sharp threshold formula is the later TrureTuring answer encoded as a proof obligation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "bbcb3fd4257518a6a1a43dec8cfdfc7a71fd301baf1d7aea25c4cbc47573d6dc",
+  "repository": "lean4human/L4H-20261209-112435-F213-RossiPrefixHammingDimension",
+  "reviewer_operation": "site-review-rZ8zfgV2j6EVRnJvHoUXgpn2WWStV4d0JbdgegXEsEM",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The five clauses account for the domain, unordered proper-prefix sets, mismatch count and factor of two, the single map preserving every pairwise distance, and the exact proposed threshold with attainment and lower bound. Proposition 2.2 recovers each permutation from its cuts, so the distance equality supplies the injectivity required by §10.3(8). Definition 5.9 and Theorem 5.10(1) justify the chosen distance and scale. Appending zero coordinates gives monotonicity in dimension. The manuscript and Lean therefore express the same complete minimum question with a proposed answer.",
+  "source_digest": "0cc351759d2dac9f379cf1577f7b1dc2fc29236339afe1c907c480181dce990f",
+  "target_id": "proposition"
+}

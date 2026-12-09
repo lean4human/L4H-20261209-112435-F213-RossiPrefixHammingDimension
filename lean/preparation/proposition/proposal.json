@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "More precisely, for every $n\\ge3$ and every integer $d\\ge0$, prove that there exists a map $f:S_n\\to\\{0,1\\}^d$ satisfying",
+      "id": "dimension-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (n d : ℕ), 3 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $n\\ge3$ be an integer and write a permutation $p$ of $[n]=\\{1,\\ldots,n\\}$ as $(p_1,\\ldots,p_n)$. For each $1\\le k<n$, let $P_k(p)=\\{p_1,\\ldots,p_k\\}$ be its unordered prefix set. The atoms of the permutohedron face lattice are exactly these permutations.",
+      "id": "proper-prefix-sets",
+      "lean_fragment": "def RossiPrefixHamming.prefixSet {n : ℕ} (p : Equiv.Perm (Fin n)) (k : ℕ) : Finset (Fin n) :=\n  (Finset.univ.filter fun i : Fin n => i.val < k).image p\n\n/-- The lengths of the nonempty proper prefixes. -/\nabbrev RossiPrefixHamming.ProperRank (n : ℕ) := {k : Fin n // 0 < k.val}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "\\delta(p,q)=\\bigl|\\{k:1\\le k<n,\\ P_k(p)\\ne P_k(q)\\}\\bigr|.",
+      "id": "scaled-prefix-distance",
+      "lean_fragment": "2 * (Finset.univ.filter fun k : RossiPrefixHamming.ProperRank n =>\n          RossiPrefixHamming.prefixSet p k.val.val ≠ RossiPrefixHamming.prefixSet q k.val.val).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$d_H$ is the ordinary Hamming distance, with one unit for each differing coordinate. The proper prefix sets recover the permutation, so distance preservation implies injectivity.",
+      "id": "global-binary-embedding",
+      "lean_fragment": "∃ f : Equiv.Perm (Fin n) → Fin d → Bool,\n      ∀ p q, hammingDist (f p) (f q) =",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove that the minimum is $12$ when $n=4$ and $2^n-2$ for every other $n\\ge3$.",
+      "id": "sharp-dimension-threshold",
+      "lean_fragment": ").card) ↔\n      (if n = 4 then 12 else 2 ^ n - 2) ≤ d)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-109d1b163f0cb2792572a6bd0309519804c7b12a",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition expresses the proposed minimum as a feasibility equivalence over every dimension. It includes both attaining the threshold and excluding all smaller dimensions.",
+      "credit": "Giovanni Rossi defines δ in Definition 5.9, gives the incidence upper bound in Theorem 5.10(1), and poses the minimum question in §10.3(8) of arXiv:2611.25741v1. TrureTuring records the later sharp formula.",
+      "motivation": "The cut-incidence vector realizes twice the atom metric. The minimum determines how many binary coordinates are forced when any distance-preserving encoding may be used.",
+      "statement": "Determine the least dimension of a binary Hamming cube in which all permutations in $S_n$ can be embedded isometrically at Rossi’s scale $2\\delta$. Prove that the minimum is $12$ when $n=4$ and $2^n-2$ for every other $n\\ge3$.\n\nMore precisely, for every $n\\ge3$ and every integer $d\\ge0$, prove that there exists a map $f:S_n\\to\\{0,1\\}^d$ satisfying\n$$\nd_H\\bigl(f(p),f(q)\\bigr)=2\\delta(p,q)\\qquad\\text{for all }p,q\\in S_n\n$$\nif and only if $d\\ge12$ when $n=4$, and $d\\ge2^n-2$ otherwise.",
+      "title": "Rossi’s minimum binary Hamming dimension for permutation prefixes"
+    },
+    "zh": {
+      "contribution": "Lean 命题将所求最小维数写成对任意维数的可行性等价，要求达到所列阈值并排除一切更小维数。",
+      "credit": "Giovanni Rossi 在 arXiv:2611.25741v1 定义 5.9 定义距离，在定理 5.10(1) 给出关联向量嵌入，并在 §10.3 第 8 项提出求最小维数的问题。精确阈值随后由 TrureTuring 给出。",
+      "motivation": "截集关联向量实现原子距离的两倍。求最小维数需要在所有保距二元编码中确定不可再少的坐标数。",
+      "statement": "求在 Rossi 规定的尺度 $2\\delta$ 下，将 $S_n$ 中所有排列等距嵌入二元汉明立方体所需的最小维数。证明当 $n=4$ 时最小维数为 $12$，其余 $n\\ge3$ 时为 $2^n-2$。\n\n具体地，对每个 $n\\ge3$ 和每个整数 $d\\ge0$，证明存在映射 $f:S_n\\to\\{0,1\\}^d$，使得\n$$\nd_H\\bigl(f(p),f(q)\\bigr)=2\\delta(p,q)\\qquad\\text{对所有 }p,q\\in S_n\n$$\n当且仅当 $d$ 达到相应下界，即 $n=4$ 时 $d\\ge12$，其余情形 $d\\ge2^n-2$。",
+      "title": "Rossi 排列前缀距离的最小二元汉明维数"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-112435-F213-RossiPrefixHammingDimension",
+  "review_scope": {
+    "boundary_cases": "The hypothesis includes n = 3 and the exceptional n = 4. Dimension zero is allowed as an input. The equivalence includes equality with the stated threshold, and uses just the proper prefix lengths.",
+    "correspondence": {
+      "conclusion": "For each n and d, existence of a single all-pairs binary realization at scale 2δ is equivalent to feasibility at or above 12 for n = 4 and at or above 2^n − 2 otherwise.",
+      "correspondence": "Relabel [n] by Fin n. Taking the image of positions below k gives exactly the kth prefix set. ProperRank indexes lengths 1 through n−1. Its mismatch count is multiplied by two and compared to Mathlib’s ordinary hammingDist.",
+      "definitions": "Definition 2.1 and Lemma 2.5 give the proper-cut chains of permutation atoms. Definition 5.9 and its ensuing paragraph identify δ with the number of lengths at which the unordered prefixes differ.",
+      "hypotheses": "The standing convention in §2 is n ≥ 3. Each cube dimension d is a nonnegative integer. The two points are arbitrary permutations of one common ground set.",
+      "reviewer": "site-review-rZ8zfgV2j6EVRnJvHoUXgpn2WWStV4d0JbdgegXEsEM",
+      "scope": "The target gives a proposed exact answer to the paper’s minimum question on all permutation atoms. Other metrics on the face lattice, other scales and weighted coordinates lie outside this question. Theorem 5.10(1) supplies the incidence upper bound.",
+      "source_statement": "Giovanni Rossi, Beyond geometric lattices: pseudo-atoms and redundant join representations in the face lattice of the permutohedron, arXiv:2611.25741v1, §10.3 item 8 on page 26 asks for the least unit-Hamming cube dimension for the atoms at scale 2δ."
+    },
+    "dependencies": "The target uses Mathlib’s finite types, finite sets, permutations and Hamming distance, plus its own two prefix definitions. The separate proof candidate imports a TrureTuring declaration.",
+    "domains": "The ambient ground set is Fin n, with permutations represented by equivalences of that finite type. The cube consists of Boolean functions on Fin d.",
+    "nonvacuity": "At n = 3, the words 123 and 213 require Hamming distance two, so dimension zero fails. The cut-incidence map attains dimension six in that case. For n = 4, the frozen target additionally asks for feasibility at dimension twelve.",
+    "preparer": "site-publication-109d1b163f0cb2792572a6bd0309519804c7b12a",
+    "reviewer": "site-review-rZ8zfgV2j6EVRnJvHoUXgpn2WWStV4d0JbdgegXEsEM",
+    "source_sha256": "0cc351759d2dac9f379cf1577f7b1dc2fc29236339afe1c907c480181dce990f",
+    "target_digest": "f5e61649a3a85921d8ab53797d51c32b6af2aa0ac7a34827ecbd6329d9ce0bfe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Giovanni Rossi"
+    ],
+    "locator": "arXiv:2611.25741v1, §10.3, item 8, “Embeddings in the hypercube” (p. 26). The standing range is in §2 (p. 2), and the metric and scale are in §5.5, Definition 5.9 and Theorem 5.10(1) (pp. 11–12).",
+    "path": "README.md",
+    "prior_credit": "Giovanni Rossi identified twice the atom distance with Hamming distance on the cut-incidence words and gave the dimension 2^n − 2 construction in Theorem 5.10(1). He asked for the minimum in §10.3, item 8.",
+    "revision": "109d1b163f0cb2792572a6bd0309519804c7b12a",
+    "sha256": "0cc351759d2dac9f379cf1577f7b1dc2fc29236339afe1c907c480181dce990f"
+  },
+  "source_digest": "0cc351759d2dac9f379cf1577f7b1dc2fc29236339afe1c907c480181dce990f",
+  "sources": {
+    "README.md": {
+      "sha256": "0cc351759d2dac9f379cf1577f7b1dc2fc29236339afe1c907c480181dce990f"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.InformationTheory.Hamming\nimport Mathlib.Logic.Equiv.Fin.Basic\nimport Mathlib.Order.Interval.Finset.Fin\n\n/-- The unordered set of the first `k` entries of a permutation. -/\ndef RossiPrefixHamming.prefixSet {n : ℕ} (p : Equiv.Perm (Fin n)) (k : ℕ) : Finset (Fin n) :=\n  (Finset.univ.filter fun i : Fin n => i.val < k).image p\n\n/-- The lengths of the nonempty proper prefixes. -/\nabbrev RossiPrefixHamming.ProperRank (n : ℕ) := {k : Fin n // 0 < k.val}\n\n/-- Rossi's §10.3, item 8, at the scale of Theorem 5.10(1). -/\ndef wishpool_target_prop : Prop :=\n  ∀ (n d : ℕ), 3 ≤ n →\n    ((∃ f : Equiv.Perm (Fin n) → Fin d → Bool,\n      ∀ p q, hammingDist (f p) (f q) =\n        2 * (Finset.univ.filter fun k : RossiPrefixHamming.ProperRank n =>\n          RossiPrefixHamming.prefixSet p k.val.val ≠ RossiPrefixHamming.prefixSet q k.val.val).card) ↔\n      (if n = 4 then 12 else 2 ^ n - 2) ≤ d)\n",
+    "state": "preparing",
+    "target_digest": "f5e61649a3a85921d8ab53797d51c32b6af2aa0ac7a34827ecbd6329d9ce0bfe"
+  },
+  "target_id": "proposition"
+}
